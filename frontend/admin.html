@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - इच्छापुर्ती प्रतिष्ठान</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="home-style.css" />
+  <style>
+    * { box-sizing: border-box; }
+    .admin-container { max-width:1100px; margin:80px auto; padding:20px; }
+    .login-card { max-width:420px; margin:40px auto; padding:24px; background:#fff; border-radius:10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .db-section { background:#fff; padding:16px; border-radius:8px; margin-bottom:16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .table-preview { overflow-x:auto; max-height:400px; -webkit-overflow-scrolling: touch; }
+    .table-preview table { min-width: 100%; border-collapse: collapse; }
+    .table-preview table th { background:#f5f5f5; font-weight: bold; position: sticky; top: 0; z-index: 1; }
+    .table-preview table th, .table-preview table td { white-space: nowrap; padding: 8px; text-align: left; font-size: 0.9rem; border-bottom: 1px solid #eee; }
+    .table-preview table tbody tr:hover { background: #f9f9f9; }
+    .hidden { display:none; }
+    .logout-btn { float:right; }
+    #adminArea { width: 100%; }
+    #adminArea h2 { margin-top: 0; }
+    
+    @media (max-width: 992px) {
+      .admin-container { padding: 16px; }
+      .table-preview { max-height: 350px; }
+    }
+    
+    @media (max-width: 768px) {
+      .admin-container { margin: 70px auto 20px; padding: 12px; }
+      .login-card { max-width: 100%; padding: 16px; margin: 20px 0; }
+      .login-card h2 { font-size: 1.4rem; margin: 0 0 16px 0; }
+      .db-section { padding: 12px; margin-bottom: 12px; }
+      .db-section h3 { font-size: 1rem; margin: 0 0 12px 0; }
+      .table-preview { max-height: 350px; }
+      .table-preview table th, .table-preview table td { padding: 6px 4px; font-size: 0.75rem; }
+      .logout-btn { float: none; display: block; width: 100%; margin-bottom: 12px; }
+      .form-group { margin-bottom: 12px; }
+      .form-group label { display: block; margin-bottom: 4px; font-size: 0.9rem; font-weight: 500; }
+      .form-group input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px; }
+      .create-btn { width: 100%; padding: 12px; }
+      .error-message { font-size: 0.9rem; }
+    }
+
+    @media (max-width: 600px) {
+      .admin-container { margin: 65px auto 10px; padding: 8px; }
+      .login-card { padding: 12px; margin: 15px 0; }
+      .login-card h2 { font-size: 1.2rem; margin: 0 0 12px 0; }
+      .db-section { padding: 10px; margin-bottom: 10px; }
+      .db-section h3 { font-size: 0.95rem; margin: 0 0 10px 0; }
+      .table-preview { max-height: 300px; }
+      .table-preview table th, .table-preview table td { padding: 4px 3px; font-size: 0.7rem; }
+      #adminArea h2 { font-size: 1.1rem; margin: 12px 0 10px 0; }
+      .form-group { margin-bottom: 10px; }
+      .form-group input { padding: 8px; font-size: 14px; }
+      .create-btn { padding: 10px; font-size: 0.9rem; }
+    }
+
+    @media (max-width: 400px) {
+      .admin-container { margin: 60px auto 8px; padding: 6px; }
+      .login-card { padding: 10px; margin: 10px 0; }
+      .login-card h2 { font-size: 1.1rem; }
+      .db-section { padding: 8px; margin-bottom: 8px; }
+      .db-section h3 { font-size: 0.9rem; }
+      .table-preview { max-height: 250px; }
+      .table-preview table th, .table-preview table td { padding: 3px 2px; font-size: 0.65rem; }
+      .form-group input { padding: 6px; font-size: 13px; }
+      .create-btn { padding: 8px; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body class="home-body">
+  <header class="taskbar">
+    <div class="taskbar-left"><span class="brand-name">इच्छापुर्ती प्रतिष्ठान - Admin</span></div>
+    <div class="taskbar-right">
+      <a href="home.html">Back</a>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    <div id="loginCard" class="login-card">
+      <h2>Admin Login</h2>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="adminEmail" placeholder="admin@ichapurti.org" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="adminPassword" />
+      </div>
+      <button id="loginBtn" class="create-btn">Login</button>
+      <div id="loginError" class="error-message" style="display:none;margin-top:12px;"></div>
+    </div>
+
+    <div id="adminArea" class="hidden">
+      <button id="logoutBtn" class="create-btn logout-btn">Logout</button>
+      <h2>Database dump</h2>
+      <div id="dbContainer"></div>
+    </div>
+  </main>
+
+  <script>
+    const protocol = window.location.protocol || 'http:';
+    const apiBase = protocol + '//localhost:5000';
+
+    function showError(msg) {
+      const el = document.getElementById('loginError');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    function hideError() { document.getElementById('loginError').style.display = 'none'; }
+
+    async function login() {
+      hideError();
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPassword').value;
+      if (!email) return showError('Enter admin email');
+      if (!password) return showError('Enter password');
+      try {
+        const res = await fetch(apiBase + '/api/admin/login', {
+          method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ email, password }), credentials: 'include'
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          // backend may return JSON error message
+          return showError(data.error || 'Login failed');
+      }
+      // handle special change-password case
+      if (data.status === 'change_password_required') {
+          // redirect to dedicated change-password page
+          window.location.href = 'change_password.html';
+          return;
+      }
+      console.log('Login successful');
+      loadDatabase();
+      document.getElementById('loginCard').classList.add('hidden');
+      document.getElementById('adminArea').classList.remove('hidden');
+      } catch(err) { console.error(err); showError('Network error'); }
+    }
+
+    async function loadDatabase() {
+      console.log('Loading database...');
+      try {
+        console.log('Calling /api/admin/get-tables');
+        const res = await fetch(apiBase + '/api/admin/get-tables', { 
+          credentials: 'include'
+        });
+        console.log('Response status:', res.status);
+        if (res.status === 401) { 
+          console.log('Got 401, showing login');
+          document.getElementById('loginCard').classList.remove('hidden'); 
+          document.getElementById('adminArea').classList.add('hidden'); 
+          return; 
+        }
+        const data = await res.json();
+        console.log('Database data received:', data);
+        renderDb(data);
+      } catch(err) { console.error('Error loading database:', err); }
+    }
+
+    function renderDb(data) {
+      const container = document.getElementById('dbContainer');
+      container.innerHTML = '';
+      if (!data) { container.textContent = 'No data'; return; }
+      
+      for (const [table, tableData] of Object.entries(data)) {
+        const sec = document.createElement('div'); 
+        sec.className = 'db-section';
+        
+        const rows = tableData.data || [];
+        const h = document.createElement('h3'); 
+        h.textContent = table + ' (' + rows.length + ')'; 
+        sec.appendChild(h);
+        
+        const pre = document.createElement('div'); 
+        pre.className = 'table-preview';
+        
+        if (rows.length === 0) { 
+          pre.textContent = '(empty)'; 
+        } else {
+          const tableEl = document.createElement('table'); 
+          tableEl.style.width='100%'; 
+          tableEl.style.borderCollapse='collapse';
+          
+          const thead = document.createElement('thead'); 
+          const headerRow = document.createElement('tr');
+          
+          Object.keys(rows[0]).forEach(k => { 
+            const th = document.createElement('th'); 
+            th.textContent = k; 
+            th.style.border='1px solid #ddd'; 
+            th.style.padding='6px'; 
+            headerRow.appendChild(th); 
+          });
+          
+          thead.appendChild(headerRow); 
+          tableEl.appendChild(thead);
+          
+          const tbody = document.createElement('tbody');
+          rows.forEach(r => { 
+            const tr = document.createElement('tr'); 
+            Object.values(r).forEach(v=>{ 
+              const td = document.createElement('td'); 
+              td.textContent = v; 
+              td.style.border='1px solid #eee'; 
+              td.style.padding='6px'; 
+              tr.appendChild(td); 
+            }); 
+            tbody.appendChild(tr); 
+          });
+          
+          tableEl.appendChild(tbody); 
+          pre.appendChild(tableEl);
+        }
+        
+        sec.appendChild(pre); 
+        container.appendChild(sec);
+      }
+    }
+
+    document.getElementById('loginBtn').addEventListener('click', login);
+    
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await fetch(apiBase + '/api/admin/logout', { method:'POST', credentials: 'include' });
+      location.reload();
+    });
+
+    // On page load, check session status
+    async function initPage() {
+      try {
+        const res = await fetch(apiBase + '/api/admin/check-session', { credentials: 'include' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.must_change_password) {
+              // logged in but needs to change password first
+              window.location.href = 'change_password.html';
+              return;
+          }
+          // Already logged in and ok
+          document.getElementById('loginCard').classList.add('hidden');
+          document.getElementById('adminArea').classList.remove('hidden');
+          loadDatabase();
+        } else {
+          // Not logged in - show login form
+          console.log('User not logged in, showing login form');
+        }
+      } catch(err) {
+        console.log('Error checking session:', err);
+        // On error, just show login form
+      }
+    }
+
+    // Initialize page on load
+    initPage();
+  </script>
+</body>
+</html>

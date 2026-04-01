@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donations - इच्छापुर्ती प्रतिष्ठान</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="home-style.css" />
+  <!-- Razorpay Payment Gateway -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body class="home-body">
+  <header class="taskbar">
+      <div class="taskbar-left">
+          <img src="./asets/logo.png" alt="Logo" class="taskbar-logo" onerror="this.style.display='none'" />
+          <span class="brand-name">इच्छापुर्ती प्रतिष्ठान</span>
+      </div>
+      <div class="taskbar-right">
+          <button id="menu-btn" class="dots-btn" aria-label="Menu">⋮</button>
+          <nav id="menu" class="dropdown" aria-label="Navigation menu">
+              <a href="about.html">About</a>
+              <a href="#" onclick="showLogoutModal(event)">Logout</a>
+              <a href="help.html">Help</a>
+          </nav>
+      </div>
+  </header>
+  
+  <!-- Logout Confirmation Modal -->
+  <div id="logout-modal" class="logout-modal">
+    <div class="logout-modal-content">
+      <h2>Confirm Logout</h2>
+      <p>Are you sure you want to logout?</p>
+      <div class="logout-modal-buttons">
+        <button class="logout-yes-btn" onclick="confirmLogout()">Yes, Logout</button>
+        <button class="logout-no-btn" onclick="cancelLogout()">No, Cancel</button>
+      </div>
+    </div>
+  </div>
+  <main class="content-area" style="padding: 100px 20px 20px;">
+    <button 
+      onclick="history.back()" 
+      style="background: transparent; color: #0b1226; border: 2px solid #667eea; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; margin-bottom: 20px; transition: all 0.3s ease;"
+      onmouseover="this.style.background='#667eea'; this.style.color='white';"
+      onmouseout="this.style.background='transparent'; this.style.color='#0b1226';"
+    >
+      ← Back
+    </button>
+    <h1>Make a Donation</h1>
+    <p style="color: #666; margin-bottom: 20px;">Help us support our community by making a donation</p>
+
+    <!-- Donation Form -->
+    <div class="donation-wrapper">
+      <form id="donation-form" class="donation-card" aria-label="Donation form">
+        <div class="donation-form">
+          <!-- Name Field -->
+          <div class="form-row">
+            <label for="donor-name" class="input-label">Full Name *</label>
+            <input type="text" id="donor-name" name="name" placeholder="Enter your full name" required class="form-input" />
+          </div>
+
+          <!-- Phone -->
+          <div class="form-row">
+            <label for="donor-phone" class="input-label">Phone Number *</label>
+            <input type="tel" id="donor-phone" name="phone" placeholder="Enter your phone number" required class="form-input" />
+          </div>
+
+          <!-- Email -->
+          <div class="form-row">
+            <label for="donor-email" class="input-label">Email *</label>
+            <input type="email" id="donor-email" name="email" placeholder="Enter your email address" required class="form-input" />
+          </div>
+
+          <!-- Address -->
+          <div class="form-row">
+            <label for="donor-address" class="input-label">Address *</label>
+            <textarea id="donor-address" name="address" placeholder="Enter your full address" required class="form-input" rows="4"></textarea>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="form-row">
+            <label for="payment-method" class="input-label">Payment Method *</label>
+            <select id="payment-method" name="payment_method" required class="form-input">
+              <option value="">Select a payment method</option>
+              <option value="bank_transfer">Bank Transfer</option>
+              <option value="upi">UPI</option>
+              <option value="credit_card">Credit Card</option>
+              <option value="debit_card">Debit Card</option>
+              <option value="paypal">PayPal</option>
+            </select>
+          </div>
+
+          <!-- Conditional fields (UPI / Card / Bank) stay same IDs to keep JS working -->
+          <div id="upi-field" class="form-row" style="display:none;">
+            <label for="upi-number" class="input-label">UPI Number / ID</label>
+            <input type="text" id="upi-number" name="upi_number" placeholder="e.g., yourname@upi" class="form-input" />
+          </div>
+
+          <div id="bank-field" class="form-row" style="display:none;">
+            <label for="bank-number" class="input-label">Bank Account Number</label>
+            <input type="text" id="bank-number" name="bank_number" placeholder="Enter bank account number" class="form-input" />
+          </div>
+
+          <div id="ifsc-field" class="form-row" style="display:none;">
+            <label for="bank-ifsc" class="input-label">Bank IFSC Code</label>
+            <input type="text" id="bank-ifsc" name="bank_ifsc" placeholder="e.g., SBIN0001234" class="form-input" />
+          </div>
+
+          <div id="card-holder-field" class="form-row" style="display:none;">
+            <label for="card-holder" class="input-label">Card Holder Name</label>
+            <input type="text" id="card-holder" name="card_holder" placeholder="Name on card" class="form-input" />
+          </div>
+
+          <div id="card-number-field" class="form-row" style="display:none;">
+            <label for="card-number" class="input-label">Card Number</label>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input type="text" id="card-number" name="card_number" placeholder="Enter 16-digit card number" maxlength="16" class="form-input" />
+              <button type="button" id="generate-card-btn" class="suggest-btn">Generate</button>
+            </div>
+          </div>
+
+          <div id="card-expiry-field" class="form-row" style="display:none;">
+            <label for="card-expiry" class="input-label">Expiry Date (MM/YY)</label>
+            <input type="text" id="card-expiry" name="card_expiry" placeholder="MM/YY" maxlength="5" class="form-input" />
+          </div>
+
+          <div id="card-cvv-field" class="form-row" style="display:none;">
+            <label for="card-cvv" class="input-label">CVV</label>
+            <input type="password" id="card-cvv" name="card_cvv" placeholder="Enter 3-digit CVV" maxlength="3" class="form-input" />
+          </div>
+
+          <!-- Amount -->
+          <div class="form-row amount-row">
+            <label for="donation-amount" class="input-label">Donation Amount (₹) *</label>
+            <div class="amount-input-row">
+              <input type="number" id="donation-amount" name="amount" placeholder="Enter donation amount" required min="1" step="1" class="form-input amount-input" />
+              <div class="amount-suggestions" aria-hidden="false">
+                <button type="button" class="suggest-btn" data-amount="100">₹100</button>
+                <button type="button" class="suggest-btn" data-amount="500">₹500</button>
+                <button type="button" class="suggest-btn" data-amount="1000">₹1000</button>
+                <button type="button" class="suggest-btn" data-amount="2000">₹2000</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="donation-summary" aria-hidden="false">
+          <h3>Donation Summary</h3>
+          <div class="summary-amount">Amount: <strong id="summary-amount">₹0</strong></div>
+          <p class="summary-text">Secure payment powered by <strong>Razorpay</strong>. We accept UPI, Cards and Netbanking.</p>
+          <button type="submit" class="create-btn pay-btn">💳 Donate <span id="summary-amount-inline">₹0</span></button>
+          <p class="muted" style="margin-top:12px; font-size:13px;">A receipt will be emailed to you after the donation is completed.</p>
+        </aside>
+      </form>
+    </div>
+
+    <!-- Success Message -->
+    <div id="donation-success-message" style="display: none; margin-top: 20px; padding: 16px; background: #d4edda; color: #155724; border-radius: 8px; border: 1px solid #c3e6cb;">
+      <div style="font-weight: bold; margin-bottom: 8px;">✓ Thank you for your generous donation!</div>
+      <div id="receipt-info" style="margin-top: 8px; font-size: 14px;">
+        <strong>Receipt Number:</strong> <span id="receipt-number-display" style="font-family: monospace; background: rgba(255,255,255,0.5); padding: 2px 6px; border-radius: 3px;">Loading...</span>
+      </div>
+      <div style="margin-top: 8px; font-size: 13px; opacity: 0.9;">
+        A receipt has been generated and will be emailed to you shortly.
+      </div>
+    </div>
+
+    <!-- Error Messages Container -->
+    <div id="donation-error-container" style="display: none; margin-top: 20px; padding: 14px; background: #f8d7da; color: #721c24; border-radius: 8px; border: 1px solid #f5c6cb;">
+      <div style="font-weight: bold; margin-bottom: 8px;">⚠ Please fix the following errors:</div>
+      <ul id="donation-error-list" style="margin: 0; padding-left: 20px;"></ul>
+    </div>
+  </main>
+  <script>
+    // Generate random card number
+    function generateCardNumber() {
+      let cardNum = '';
+      for (let i = 0; i < 16; i++) {
+        cardNum += Math.floor(Math.random() * 10);
+      }
+      return cardNum;
+    }
+
+    // Generate card button click handler
+    document.getElementById('generate-card-btn').addEventListener('click', function(e){
+      e.preventDefault();
+      document.getElementById('card-number').value = generateCardNumber();
+    });
+
+    // Show/hide conditional fields based on payment method selection
+    document.getElementById('payment-method').addEventListener('change', function(){
+      const upiField = document.getElementById('upi-field');
+      const bankField = document.getElementById('bank-field');
+      const ifscField = document.getElementById('ifsc-field');
+      const cardHolderField = document.getElementById('card-holder-field');
+      const cardNumberField = document.getElementById('card-number-field');
+      const cardExpiryField = document.getElementById('card-expiry-field');
+      const cardCvvField = document.getElementById('card-cvv-field');
+
+      // Hide all first
+      upiField.style.display = 'none';
+      bankField.style.display = 'none';
+      ifscField.style.display = 'none';
+      cardHolderField.style.display = 'none';
+      cardNumberField.style.display = 'none';
+      cardExpiryField.style.display = 'none';
+      cardCvvField.style.display = 'none';
+
+      // Show based on selection
+      if (this.value === 'upi') {
+        upiField.style.display = 'block';
+      } else if (this.value === 'bank_transfer') {
+        bankField.style.display = 'block';
+        ifscField.style.display = 'block';
+      } else if (this.value === 'credit_card' || this.value === 'debit_card') {
+        cardHolderField.style.display = 'block';
+        cardNumberField.style.display = 'block';
+        cardExpiryField.style.display = 'block';
+        cardCvvField.style.display = 'block';
+      }
+    });
+
+    // Parse query params to capture PayPal return
+    function getQueryParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    }
+
+    async function captureAndRecord(orderToken) {
+      try {
+        const resp = await fetch('http://localhost:5000/capture-order', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderID: orderToken })
+        });
+        const data = await resp.json();
+        // Build donation record from stored local data or query
+        const stored = JSON.parse(localStorage.getItem('pending_donation') || 'null');
+        const donation = stored || { donor_name: 'PayPal donor', email: '', phone: '', address: '' };
+        donation.amount = donation.amount || data.purchase_units?.[0]?.payments?.captures?.[0]?.amount?.value || donation.amount;
+        donation.payment_method = 'paypal';
+        donation.transaction_id = data.purchase_units?.[0]?.payments?.captures?.[0]?.id || orderToken;
+        donation.status = 'completed';
+
+        // Record to Node API
+        await fetch('http://localhost:5000/api/donations', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(donation)
+        });
+
+        document.getElementById('donation-success-message').style.display = 'block';
+        localStorage.removeItem('pending_donation');
+        setTimeout(() => { document.getElementById('donation-success-message').style.display = 'none'; }, 3000);
+      } catch (err) {
+        console.error('Capture failed', err);
+      }
+    }
+
+    // If PayPal returned with token (order ID), capture it
+    const token = getQueryParam('token') || getQueryParam('orderID');
+    if (token) {
+      // capture and record
+      captureAndRecord(token);
+    }
+
+    // Form Validation Functions
+    function validateName(name) {
+      name = name.trim();
+      if (!name) {
+        return { valid: false, error: 'Full name is required' };
+      }
+      if (name.length < 2) {
+        return { valid: false, error: 'Name must be at least 2 characters long' };
+      }
+      if (!/^[a-zA-Z\s'-]+$/.test(name)) {
+        return { valid: false, error: 'Name can only contain letters, spaces, hyphens, and apostrophes' };
+      }
+      return { valid: true };
+    }
+
+    function validateEmail(email) {
+      email = email.trim().toLowerCase();
+      if (!email) {
+        return { valid: false, error: 'Email address is required' };
+      }
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        return { valid: false, error: 'Please enter a valid email address' };
+      }
+      return { valid: true };
+    }
+
+    function validatePhone(phone) {
+      phone = phone.trim().replace(/\D/g, '');
+      if (!phone) {
+        return { valid: false, error: 'Phone number is required' };
+      }
+      if (phone.length < 10) {
+        return { valid: false, error: 'Phone number must be at least 10 digits' };
+      }
+      if (phone.length > 15) {
+        return { valid: false, error: 'Phone number cannot exceed 15 digits' };
+      }
+      if (!/^\d{10,15}$/.test(phone)) {
+        return { valid: false, error: 'Phone number must contain only digits' };
+      }
+      return { valid: true };
+    }
+
+    function validateAmount(amount) {
+      amount = parseFloat(amount);
+      if (!amount || isNaN(amount)) {
+        return { valid: false, error: 'Donation amount is required' };
+      }
+      if (amount < 1) {
+        return { valid: false, error: 'Donation amount must be at least ₹1' };
+      }
+      if (amount > 100000000) {
+        return { valid: false, error: 'Donation amount cannot exceed ₹100,000,000' };
+      }
+      if (!Number.isInteger(amount)) {
+        return { valid: false, error: 'Donation amount must be a whole number' };
+      }
+      return { valid: true };
+    }
+
+    function validateAddress(address) {
+      address = address.trim();
+      if (!address) {
+        return { valid: false, error: 'Address is required' };
+      }
+      if (address.length < 5) {
+        return { valid: false, error: 'Address must be at least 5 characters long' };
+      }
+      return { valid: true };
+    }
+
+    function validatePaymentMethod(method) {
+      if (!method) {
+        return { valid: false, error: 'Please select a payment method' };
+      }
+      return { valid: true };
+    }
+
+    function showValidationErrors(errors) {
+      const errorContainer = document.getElementById('donation-error-container');
+      const errorList = document.getElementById('donation-error-list');
+      
+      if (errors.length === 0) {
+        errorContainer.style.display = 'none';
+        return;
+      }
+
+      errorList.innerHTML = '';
+      errors.forEach(error => {
+        const li = document.createElement('li');
+        li.textContent = error;
+        li.style.marginBottom = '4px';
+        errorList.appendChild(li);
+      });
+      errorContainer.style.display = 'block';
+      errorContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function clearValidationErrors() {
+      document.getElementById('donation-error-container').style.display = 'none';
+    }
+
+    function validateDonationForm() {
+      const errors = [];
+
+      // Validate name
+      const nameValidation = validateName(document.getElementById('donor-name').value);
+      if (!nameValidation.valid) {
+        errors.push(nameValidation.error);
+      }
+
+      // Validate email
+      const emailValidation = validateEmail(document.getElementById('donor-email').value);
+      if (!emailValidation.valid) {
+        errors.push(emailValidation.error);
+      }
+
+      // Validate phone
+      const phoneValidation = validatePhone(document.getElementById('donor-phone').value);
+      if (!phoneValidation.valid) {
+        errors.push(phoneValidation.error);
+      }
+
+      // Validate amount
+      const amountValidation = validateAmount(document.getElementById('donation-amount').value);
+      if (!amountValidation.valid) {
+        errors.push(amountValidation.error);
+      }
+
+      // Validate address
+      const addressValidation = validateAddress(document.getElementById('donor-address').value);
+      if (!addressValidation.valid) {
+        errors.push(addressValidation.error);
+      }
+
+      // Validate payment method
+      const methodValidation = validatePaymentMethod(document.getElementById('payment-method').value);
+      if (!methodValidation.valid) {
+        errors.push(methodValidation.error);
+      }
+
+      return errors;
+    }
+
+    // Clear error messages on input
+    ['donor-name', 'donor-email', 'donor-phone', 'donation-amount', 'donor-address', 'payment-method'].forEach(fieldId => {
+      const field = document.getElementById(fieldId);
+      if (field) {
+        field.addEventListener('input', clearValidationErrors);
+        field.addEventListener('change', clearValidationErrors);
+      }
+    });
+
+    // Handle donation form submission
+    document.getElementById('donation-form').addEventListener('submit', async function(e){
+      e.preventDefault();
+
+      // Validate form before proceeding
+      const validationErrors = validateDonationForm();
+      if (validationErrors.length > 0) {
+        showValidationErrors(validationErrors);
+        return; // Prevent form submission
+      }
+
+      clearValidationErrors();
+
+      const name = document.getElementById('donor-name').value.trim();
+      const phone = document.getElementById('donor-phone').value.trim();
+      const email = document.getElementById('donor-email').value.trim();
+      const address = document.getElementById('donor-address').value.trim();
+      const payment_method = document.getElementById('payment-method').value;
+      const amount = document.getElementById('donation-amount').value;
+
+      const donation = {
+        donor_name: name,
+        phone,
+        email,
+        address,
+        amount: parseFloat(amount),
+        payment_method,
+        status: 'pending'
+      };
+
+      // Handle Razorpay payments
+      if (payment_method === 'upi' || payment_method === 'credit_card' || payment_method === 'debit_card') {
+        try {
+          // Get Razorpay key
+          const keyRes = await fetch('http://localhost:5000/api/razorpay-key');
+          const keyData = await keyRes.json();
+          
+          if (!keyData.key) {
+            alert('Payment gateway not configured. Please contact admin.');
+            return;
+          }
+
+          // Create order
+          const orderRes = await fetch('http://localhost:5000/api/create-order', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ 
+              amount: parseFloat(amount),
+              currency: 'INR',
+              receipt: `donation_${Date.now()}`,
+              notes: { donor_name: name, donor_email: email }
+            })
+          });
+          const orderData = await orderRes.json();
+          
+          if (!orderData.id) {
+            alert('Failed to create payment order');
+            return;
+          }
+
+          // Save pending donation for later verification
+          localStorage.setItem('pending_donation', JSON.stringify({ ...donation, order_id: orderData.id }));
+
+          // Configure Razorpay options
+          const options = {
+            key: keyData.key,
+            amount: Math.round(parseFloat(amount) * 100),
+            currency: 'INR',
+            name: 'इच्छापुर्ती प्रतिष्ठान',
+            description: 'Donation to Ichapurti Pratishthan',
+            order_id: orderData.id,
+            prefill: {
+              name: name,
+              email: email,
+              contact: phone
+            },
+            theme: {
+              color: '#667eea'
+            },
+            handler: function(response) {
+              // Verify payment
+              verifyPaymentAndSave(response, donation);
+            },
+            modal: {
+              ondismiss: function() {
+                alert('Payment cancelled');
+              }
+            }
+          };
+
+          // Open Razorpay checkout
+          const rzp = new Razorpay(options);
+          rzp.open();
+        } catch (err) {
+          console.error('Payment initialization failed:', err);
+          alert('Failed to initialize payment: ' + err.message);
+        }
+        return;
+      }
+
+      // For other methods
+      if (payment_method === 'bank_transfer') {
+      }
+
+      // For PayPal
+      if (payment_method === 'paypal') {
+        localStorage.setItem('pending_donation', JSON.stringify(donation));
+        try {
+          const resp = await fetch('http://localhost:5000/create-order', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ amount })
+          });
+          const data = await resp.json();
+          if (data.approve_url) {
+            window.location.href = data.approve_url;
+            return;
+          } else {
+            alert('Failed to create PayPal order');
+            return;
+          }
+        } catch (err) {
+          console.error(err);
+          alert('Payment service error');
+          return;
+        }
+      }
+
+      // For bank transfer - save directly
+      try {
+        // Check backend availability before attempting save
+        const backendOk = await (async function checkBackend(){
+          try {
+            const r = await fetch('http://localhost:5000/health', { method: 'GET', cache: 'no-store' });
+            return r.ok;
+          } catch (e) { return false; }
+        })();
+
+        if (!backendOk) {
+          // Save donation locally to retry later
+          const pending = JSON.parse(localStorage.getItem('pending_donations_offline') || '[]');
+          pending.push({ ...donation, saved_at: new Date().toISOString(), offline: true });
+          localStorage.setItem('pending_donations_offline', JSON.stringify(pending));
+          alert('Server currently unreachable. Your donation has been saved locally and will be synced when the server is available.');
+          return;
+        }
+
+        const response = await fetch('http://localhost:5000/api/donations', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(donation)
+        });
+        if (!response.ok) throw new Error('API error: ' + response.status);
+        const result = await response.json();
+        
+        // Display receipt number
+        if (result.receipt_number) {
+          document.getElementById('receipt-number-display').textContent = result.receipt_number;
+        }
+        
+        document.getElementById('donation-success-message').style.display = 'block';
+        document.getElementById('donation-form').reset();
+        document.getElementById('upi-field').style.display = 'none';
+        document.getElementById('bank-field').style.display = 'none';
+        document.getElementById('ifsc-field').style.display = 'none';
+        document.getElementById('card-holder-field').style.display = 'none';
+        document.getElementById('card-number-field').style.display = 'none';
+        document.getElementById('card-expiry-field').style.display = 'none';
+        document.getElementById('card-cvv-field').style.display = 'none';
+        document.getElementById('donation-success-message').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => { document.getElementById('donation-success-message').style.display = 'none'; }, 4000);
+      } catch (err) {
+        console.error('Save failed', err);
+        alert('Failed to record donation: ' + err.message + '\nIf this persists, ensure the backend server is running.');
+      }
+    });
+
+    // Verify payment and save donation
+    async function verifyPaymentAndSave(response, donation) {
+      try {
+        // Check backend availability first
+        let backendOk = true;
+        try { const h = await fetch('http://localhost:5000/health', { method: 'GET', cache: 'no-store' }); backendOk = h.ok; } catch (e) { backendOk = false; }
+
+        if (!backendOk) {
+          // Save verified payment info locally to sync later
+          const pending = JSON.parse(localStorage.getItem('pending_donations_offline') || '[]');
+          pending.push({ ...donation, status: 'completed_offline', transaction_id: response.razorpay_payment_id, verified_at: new Date().toISOString() });
+          localStorage.setItem('pending_donations_offline', JSON.stringify(pending));
+          localStorage.removeItem('pending_donation');
+          alert('Payment verified locally but server is unreachable. Donation saved locally and will be synced when server is available.');
+          return;
+        }
+
+        // Verify payment signature
+        const verifyRes = await fetch('http://localhost:5000/api/verify-payment', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_signature: response.razorpay_signature
+          })
+        });
+
+        const verifyData = await verifyRes.json();
+        if (verifyData.success) {
+          // Save donation with verified status and payment details
+          const saveRes = await fetch('http://localhost:5000/api/donations', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              ...donation,
+              status: 'completed',
+              order_id: response.razorpay_order_id,
+              payment_id: response.razorpay_payment_id,
+              transaction_id: response.razorpay_payment_id
+            })
+          });
+
+          if (saveRes.ok) {
+            const saveData = await saveRes.json();
+            
+            // Display receipt number
+            if (saveData.receipt_number) {
+              document.getElementById('receipt-number-display').textContent = saveData.receipt_number;
+            }
+            
+            document.getElementById('donation-success-message').style.display = 'block';
+            document.getElementById('donation-form').reset();
+            document.getElementById('upi-field').style.display = 'none';
+            document.getElementById('bank-field').style.display = 'none';
+            document.getElementById('ifsc-field').style.display = 'none';
+            document.getElementById('card-holder-field').style.display = 'none';
+            document.getElementById('card-number-field').style.display = 'none';
+            document.getElementById('card-expiry-field').style.display = 'none';
+            document.getElementById('card-cvv-field').style.display = 'none';
+            document.getElementById('donation-success-message').scrollIntoView({ behavior: 'smooth' });
+            localStorage.removeItem('pending_donation');
+            setTimeout(() => { 
+              document.getElementById('donation-success-message').style.display = 'none';
+              window.location.href = 'home.html';
+            }, 4000);
+          }
+        } else {
+          alert('Payment verification failed');
+        }
+      } catch (err) {
+        console.error('Payment verification error:', err);
+        alert('Payment verification failed: ' + err.message + '\nIf your payment was processed, it will be synced automatically when the server is reachable.');
+      }
+    }
+
+    // Amount suggestion buttons and live summary
+    (function(){
+      const amountInput = document.getElementById('donation-amount');
+      const summaryAmount = document.getElementById('summary-amount');
+      const summaryInline = document.getElementById('summary-amount-inline');
+
+      function updateSummary(){
+        const v = Math.max(0, parseFloat(amountInput.value) || 0);
+        const text = '₹' + v.toLocaleString('en-IN');
+        if (summaryAmount) summaryAmount.textContent = text;
+        if (summaryInline) summaryInline.textContent = text;
+      }
+
+      if (amountInput) {
+        amountInput.addEventListener('input', updateSummary);
+      }
+
+      document.querySelectorAll('.suggest-btn').forEach(btn=>{
+        btn.addEventListener('click', (e)=>{
+          const a = parseInt(btn.dataset.amount, 10) || 0;
+          if (amountInput) { amountInput.value = a; updateSummary(); amountInput.focus(); }
+        });
+      });
+
+      // Init
+      updateSummary();
+
+      // Sync any pending offline donations when backend is available
+      async function syncPending() {
+        try {
+          const health = await fetch('http://localhost:5000/health', { method: 'GET', cache: 'no-store' });
+          if (!health.ok) return;
+        } catch (e) { return; }
+
+        const pending = JSON.parse(localStorage.getItem('pending_donations_offline') || '[]');
+        if (!pending.length) return;
+
+        for (const d of pending.slice()) {
+          try {
+            const res = await fetch('http://localhost:5000/api/donations', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+            if (res.ok) {
+              // remove from pending
+              const list = JSON.parse(localStorage.getItem('pending_donations_offline') || '[]');
+              const idx = list.findIndex(x => x.saved_at === d.saved_at && x.transaction_id === d.transaction_id);
+              if (idx > -1) { list.splice(idx,1); localStorage.setItem('pending_donations_offline', JSON.stringify(list)); }
+            }
+          } catch (e) {
+            // stop early if any network error
+            break;
+          }
+        }
+      }
+
+      // Try sync on load and periodically
+      syncPending();
+      setInterval(syncPending, 60 * 1000);
+
+    })();
+
+    // Logout Modal Functions
+    function showLogoutModal(e) {
+      e.preventDefault();
+      document.getElementById('logout-modal').classList.add('show');
+      document.getElementById('menu').classList.remove('show');
+    }
+    
+    function confirmLogout() {
+      window.location.href = 'login.html';
+    }
+    
+    function cancelLogout() {
+      document.getElementById('logout-modal').classList.remove('show');
+    }  </script>
+  <script src="script.js"></script>
+</body>
+</html>

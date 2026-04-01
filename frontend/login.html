@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ichapurti Pratishthan - Community Service Platform">
+    <meta name="theme-color" content="#510760">
+    <title>Ichapurti Pratishthan - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="./asets/logo.png" type="image/png">
+    <!-- Google OAuth 2.0 -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="modal">
+            <button class="close" onclick="closeModal()" aria-label="Close modal">&times;</button>
+            <div class="auth-header">
+                <img src="./asets/logo.png" alt="Ichapurti Pratishthan Logo" class="modal-logo">
+                <h1></h1>
+            </div>
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('signup')" role="tab" aria-selected="true">Create Account</button>
+                <button class="tab" onclick="switchTab('login')" role="tab" aria-selected="false">Sign In</button>
+            </div>
+            <h2 id="form-title">Create an account</h2>
+            <form id="main-form" novalidate>
+                <div class="input-group">
+                    <label for="name-input" class="input-label">Full Name</label>
+                    <input type="text" id="name-input" placeholder="Enter your full name" required aria-required="true">
+                </div>
+                <div class="input-group">
+                    <label for="email-input" class="input-label">Email Address</label>
+                    <input type="email" id="email-input" placeholder="Enter your email" required aria-required="true">
+                </div>
+                <div class="input-group password-group" id="password-container" style="display:none;">
+                    <label for="password-input" class="input-label">Password</label>
+                    <input type="password" id="password-input" placeholder="Enter password (min 6 chars)" minlength="6" aria-required="true">
+                </div>
+                <div class="input-group password-group" id="confirm-password-container" style="display:none;">
+                    <label for="confirm-password-input" class="input-label">Confirm Password</label>
+                    <input type="password" id="confirm-password-input" placeholder="Confirm password" aria-required="true">
+                    <span id="password-error" class="error-message" style="display:none; color: red; font-size: 0.85em; margin-top: 5px;"></span>
+                </div>
+                
+                <button type="submit" class="auth-btn" id="submit-btn">Create Account</button>
+            </form>
+            
+            <div class="divider">
+                <span>Or continue with</span>
+            </div>
+            
+            <div class="social-login">
+                <!-- Google Sign-In Button -->
+                <div id="g_id_onload"
+                     data-client_id="YOUR_GOOGLE_CLIENT_ID_HERE"
+                     data-callback="handleGoogleSignIn">
+                </div>
+                <div class="g_id_signin" data-type="standard" data-size="large" data-theme="outline"></div>
+                
+                <button class="social-btn apple" onclick="socialLogin('apple')" aria-label="Sign in with Apple">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+                    Apple
+                </button>
+            </div>
+
+            <!-- Forgot password / OTP panel -->
+            <div style="text-align:center;margin-top:12px;">
+                <a href="forgot_password.html">Forgot password?</a>
+            </div>
+            <div id="forgotPanel" style="display:none;margin-top:10px;padding:12px;border-radius:8px;background:#fff;">
+                <div class="input-group">
+                    <label for="forgot-email" class="input-label">Your email</label>
+                    <input type="email" id="forgot-email" placeholder="Enter your email">
+                </div>
+                <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;">
+                    <button id="requestOtpBtn" class="auth-btn">Send OTP</button>
+                    <button id="cancelForgotBtn" class="auth-btn" style="background:#ccc;color:#000;">Cancel</button>
+                </div>
+                <div id="otpSection" style="display:none;margin-top:10px;">
+                    <div class="input-group">
+                        <label for="otp-input" class="input-label">Enter OTP</label>
+                        <input type="text" id="otp-input" placeholder="6-digit code">
+                    </div>
+                    <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;">
+                        <button id="verifyOtpBtn" class="auth-btn">Verify OTP</button>
+                        <button id="resendOtpBtn" class="auth-btn" style="background:#eee;color:#000;">Resend</button>
+                    </div>
+                </div>
+                <div id="forgotMessage" style="display:none;margin-top:8px;text-align:center;color:green;"></div>
+                <div id="forgotError" style="display:none;margin-top:8px;text-align:center;color:red;"></div>
+            </div>
+            
+            <div class="auth-footer">
+                <p id="footer-text">By signing in, you agree to our <a href="#" class="link">Terms of Service</a> and <a href="#" class="link">Privacy Policy</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+       
+           
+        </script>
+        <script>
+        (function(){
+            const forgotToggle = document.getElementById('forgotToggle');
+            const forgotPanel = document.getElementById('forgotPanel');
+            const cancelForgotBtn = document.getElementById('cancelForgotBtn');
+            const requestOtpBtn = document.getElementById('requestOtpBtn');
+            const otpSection = document.getElementById('otpSection');
+            const verifyOtpBtn = document.getElementById('verifyOtpBtn');
+            const resendOtpBtn = document.getElementById('resendOtpBtn');
+            const forgotMessage = document.getElementById('forgotMessage');
+            const forgotError = document.getElementById('forgotError');
+
+            const protocol = window.location.protocol || 'http:';
+            const apiBase = protocol + '//localhost:5000';
+
+            function showForgotError(msg){ if(forgotError) { forgotError.textContent=msg; forgotError.style.display='block'; } }
+            function showForgotMsg(msg){ if(forgotMessage) { forgotMessage.textContent=msg; forgotMessage.style.display='block'; } }
+            function clearForgot(){ if(forgotError) forgotError.style.display='none'; if(forgotMessage) forgotMessage.style.display='none'; if(otpSection) otpSection.style.display='none'; }
+
+            if(forgotToggle) forgotToggle.addEventListener('click', (e)=>{ e.preventDefault(); if(forgotPanel) forgotPanel.style.display = forgotPanel.style.display === 'none' ? 'block' : 'none'; });
+            if(cancelForgotBtn) cancelForgotBtn.addEventListener('click', (e)=>{ e.preventDefault(); if(forgotPanel) forgotPanel.style.display='none'; clearForgot(); });
+
+            async function requestOtp(){
+                clearForgot();
+                const email = document.getElementById('forgot-email');
+                if (!email) return showForgotError('Email field not found');
+                const emailValue = email.value.trim();
+                if (!emailValue) return showForgotError('Enter your email');
+                try{
+                    const res = await fetch(apiBase + '/auth/request-otp', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ email: emailValue }) });
+                    const data = await res.json();
+                    if (!res.ok) return showForgotError(data.error || 'Failed to send OTP');
+                    showForgotMsg('OTP sent to your email.');
+                    if (data.debug && data.debug.otp) {
+                        showForgotMsg('Test OTP: ' + data.debug.otp + ' (expires in 5 minutes)');
+                    }
+                    if(otpSection) otpSection.style.display='block';
+                }catch(err){ console.error(err); showForgotError('Network error - please try again'); }
+            }
+
+            async function verifyOtp(){
+                clearForgot();
+                const email = document.getElementById('forgot-email');
+                const otp = document.getElementById('otp-input');
+                if (!email || !otp) return showForgotError('Email or OTP field not found');
+                const emailValue = email.value.trim();
+                const otpValue = otp.value.trim();
+                if (!emailValue || !otpValue) return showForgotError('Provide email and OTP');
+                try{
+                    const res = await fetch(apiBase + '/auth/verify-otp', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ email: emailValue, otp: otpValue }) });
+                    const data = await res.json();
+                    if (!res.ok) return showForgotError(data.error || 'Verification failed');
+                    // store token and redirect to home
+                    sessionStorage.setItem('login_token', data.token);
+                    showForgotMsg('Verified — signing in...');
+                    setTimeout(()=> window.location.href='home.html', 800);
+                }catch(err){ console.error(err); showForgotError('Network error - please try again'); }
+            }
+
+            if(requestOtpBtn) requestOtpBtn.addEventListener('click', (e)=>{ e.preventDefault(); requestOtpBtn.disabled=true; requestOtp().finally(()=>{ requestOtpBtn.disabled=false; }); });
+            if(verifyOtpBtn) verifyOtpBtn.addEventListener('click', (e)=>{ e.preventDefault(); verifyOtpBtn.disabled=true; verifyOtp().finally(()=>{ verifyOtpBtn.disabled=false; }); });
+            if(resendOtpBtn) resendOtpBtn.addEventListener('click', (e)=>{ e.preventDefault(); resendOtpBtn.disabled=true; requestOtp().finally(()=>{ resendOtpBtn.disabled=false; }); });
+        })();
+        
+        // ===== GOOGLE SIGN-IN HANDLER =====
+        function handleGoogleSignIn(response) {
+            console.log('Google Sign-In Response:', response);
+            
+            if (response.credential) {
+                // Send token to backend for verification
+                const idToken = response.credential;
+                
+                fetch('http://localhost:5000/auth/google/verify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ idToken })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    console.log('Backend response:', data);
+                    if (data.success) {
+                        // Store token
+                        sessionStorage.setItem('login_token', data.token);
+                        sessionStorage.setItem('user_name', data.name);
+                        sessionStorage.setItem('user_email', data.email);
+                        
+                        // Show success message
+                        alert('✅ Google से login सफल! आप home page पर redirect हो रहे हैं...');
+                        
+                        // Redirect to home
+                        setTimeout(() => {
+                            window.location.href = 'home.html';
+                        }, 1000);
+                    } else {
+                        alert('❌ Login failed: ' + (data.message || 'Unknown error'));
+                    }
+                })
+                .catch(err => {
+                    console.error('Error:', err);
+                    alert('❌ Error communicating with server');
+                });
+            }
+        }
+        </script>
+</body>
+</html>

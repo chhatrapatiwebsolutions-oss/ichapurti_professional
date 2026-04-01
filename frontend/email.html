@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Send Email - इच्छापुर्ती प्रतिष्ठान</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="home-style.css" />
+  <style>
+    .email-container {
+      max-width: 600px;
+      margin: 100px auto 50px;
+      padding: 30px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .email-container h1 {
+      color: #0b1226;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #0b1226;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      color: rgb(18, 15, 15);
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .success-message {
+      display: none;
+      padding: 15px;
+      background: #d4edda;
+      border: 2px solid #28a745;
+      border-radius: 8px;
+      color: #155724;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .error-message {
+      display: none;
+      padding: 15px;
+      background: #f8d7da;
+      border: 2px solid #dc3545;
+      border-radius: 8px;
+      color: #721c24;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .back-link {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .back-link a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back-link a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .email-container {
+        margin-top: 80px;
+        padding: 20px;
+      }
+
+      .email-container h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body class="home-body">
+  <header class="taskbar">
+      <div class="taskbar-left">
+          <div class="brand">
+              <span class="brand-name">इच्छापुर्ती प्रतिष्ठान</span>
+          </div>
+      </div>
+      <div class="taskbar-right">
+          <img src="./asets/logo.png" alt="Logo" class="taskbar-logo" onerror="this.style.display='none'" />
+          <button id="menu-btn" class="dots-btn">&#8942;</button>
+          <nav id="menu" class="dropdown">
+              <a href="home.html">Home</a>
+              <a href="about.html">About</a>
+              <a href="help.html">Help</a>
+          </nav>
+      </div>
+  </header>
+
+  <main class="email-container">
+    <h1>📧 Send us a Message</h1>
+    
+    <div class="success-message" id="successMessage">
+      ✓ Message sent successfully! We will get back to you soon.
+    </div>
+    
+    <div class="error-message" id="errorMessage">
+      ✗ Error sending message. Please try again.
+    </div>
+
+    <form id="emailForm" onsubmit="handleEmailSubmit(event)">
+      <div class="form-group">
+        <label for="name">Name *</label>
+        <input 
+          type="text" 
+          id="name" 
+          name="name" 
+          required 
+          placeholder="Enter your full name"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          required 
+          placeholder="Enter your email address"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input 
+          type="tel" 
+          id="phone" 
+          name="phone" 
+          placeholder="Enter your phone number"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="subject">Subject *</label>
+        <input 
+          type="text" 
+          id="subject" 
+          name="subject" 
+          required 
+          placeholder="What is this about?"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message *</label>
+        <textarea 
+          id="message" 
+          name="message" 
+          required 
+          placeholder="Write your message here..."
+        ></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Send Message</button>
+    </form>
+
+    <div class="back-link">
+      <a href="home.html">← Back to Home</a>
+    </div>
+  </main>
+
+  <script>
+    function handleEmailSubmit(event) {
+      event.preventDefault();
+      
+      // Get form data
+      const formData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        subject: document.getElementById('subject').value,
+        message: document.getElementById('message').value
+      };
+
+      // Validate form
+      if (!formData.name || !formData.email || !formData.subject || !formData.message) {
+        showError('Please fill in all required fields');
+        return;
+      }
+
+      // Send email via backend API
+      fetch('http://localhost:5000/api/send-email', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          showSuccess();
+          document.getElementById('emailForm').reset();
+          // Redirect after 2 seconds
+          setTimeout(() => {
+            window.location.href = 'home.html';
+          }, 2000);
+        } else {
+          showError(data.message || 'Error sending message');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        showError('Network error. Please try again.');
+      });
+    }
+
+    function showSuccess() {
+      const successMsg = document.getElementById('successMessage');
+      const errorMsg = document.getElementById('errorMessage');
+      successMsg.style.display = 'block';
+      errorMsg.style.display = 'none';
+    }
+
+    function showError(message) {
+      const errorMsg = document.getElementById('errorMessage');
+      const successMsg = document.getElementById('successMessage');
+      errorMsg.textContent = '✗ ' + message;
+      errorMsg.style.display = 'block';
+      successMsg.style.display = 'none';
+    }
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>

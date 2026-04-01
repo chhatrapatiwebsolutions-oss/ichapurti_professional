@@ -1,0 +1,101 @@
+
+
+# Docker Compose configuration for Ichapurti Professional
+# Production-ready with security hardening and optimization
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: ichapurti_mysql
+    # WARNING: Do NOT expose MySQL port publicly!
+    # MySQL is only accessible from within the Docker network
+    ports:
+      - "127.0.0.1:3306:3306"  # Local development only, not exposed to network
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      # Security: Disable MySQL socket authentication
+      MYSQL_INITDB_SKIP_TZINFO: 1
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "${DB_USER}", "-p${DB_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+    networks:
+      - ichapurti_network
+    # Security: Don't run as root
+    security_opt:
+      - no-new-privileges:true
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ichapurti_web
+    # NOTE: Using 'expose' instead of 'ports' - traffic only from nginx via Docker network
+    expose:
+      - "5000"
+    env_file:
+      - .env
+    environment:
+      # Production configuration
+      FLASK_ENV: production
+      FLASK_APP: backend.app
+      DEBUG: "False"
+      # Database connection (use the Docker service name)
+      DB_HOST: mysql
+      DB_PORT: 3306
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - ichapurti_network
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health').read()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  nginx:
+    image: nginx:alpine
+    container_name: ichapurti_nginx
+    ports:
+      # Only expose HTTP (and optionally HTTPS in production)
+      - "80:80"
+      # For production HTTPS, uncomment and configure SSL:
+      # - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      # Optional: mount SSL certificates
+      # - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - web
+    networks:
+      - ichapurti_network
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    # Internal healthcheck
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  ichapurti_network:
+    driver: bridge

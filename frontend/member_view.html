@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Members -इच्छापुर्ती प्रतिष्ठान</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="home-style.css" />
+  <style>
+    * { margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    
+    /* Desktop Styles */
+    main.content-area { padding: 28px 24px; background: #f8f9fa; min-height: calc(100vh - 70px); }
+    h1 { font-size: 28px; color: #0b1226; margin-bottom: 24px; font-weight: 700; letter-spacing: -0.5px; }
+    h2 { font-size: 18px; color: #0b1226; margin-bottom: 16px; font-weight: 600; }
+    h3 { font-size: 16px; color: #0b1226; margin-bottom: 12px; font-weight: 600; }
+    
+    .back-btn { 
+      background: #fff; 
+      color: #667eea; 
+      border: 2px solid #667eea; 
+      padding: 10px 16px; 
+      border-radius: 8px; 
+      cursor: pointer; 
+      font-size: 14px; 
+      font-weight: 600; 
+      margin-bottom: 24px; 
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .back-btn:hover { 
+      background: #667eea; 
+      color: white; 
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+      transform: translateY(-2px);
+    }
+    
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    
+    .add-member-btn {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .add-member-btn:hover {
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+      transform: translateY(-2px);
+    }
+    
+    .search-bar {
+      margin: 20px 0;
+      display: flex;
+      gap: 12px;
+    }
+    #member-search {
+      flex: 1;
+      max-width: 400px;
+      padding: 12px 16px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+    #member-search:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 8px rgba(102, 126, 234, 0.2);
+    }
+    
+    .section {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+    
+    .section-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .member-count {
+      color: #666;
+      font-size: 14px;
+      padding: 0 24px;
+      padding-top: 12px;
+    }
+    .member-count strong { color: #667eea; font-weight: 700; }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    
+    table thead {
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      color: white;
+    }
+    
+    table th {
+      padding: 14px;
+      text-align: left;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    
+    table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    
+    table tbody tr {
+      transition: background-color 0.2s ease;
+    }
+    
+    table tbody tr:nth-child(even) { background: #f8f9fa; }
+    table tbody tr:hover { background: #f0f3ff; }
+    
+    footer {
+      background: #0b1226;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    footer .back-btn {
+      background: #667eea;
+      color: white;
+      border: none;
+      margin: 0;
+      font-size: 12px;
+    }
+    
+    footer .back-btn:hover {
+      background: #764ba2;
+      color: white;
+      border: none;
+    }
+
+    /* Tablet Styles */
+    @media (max-width: 768px) {
+      main.content-area { padding: 16px; background: #f8f9fa; }
+      h1 { font-size: 22px; margin-bottom: 16px; }
+      h2 { font-size: 16px; margin-bottom: 12px; }
+      .header-row { gap: 12px; }
+      .back-btn { padding: 8px 14px; font-size: 13px; }
+      .add-member-btn { padding: 8px 14px; font-size: 13px; }
+      #member-search { max-width: 100%; font-size: 13px; padding: 10px 12px; }
+      table { font-size: 12px; }
+      table th, table td { padding: 10px; }
+      .section { margin-bottom: 16px; }
+      .section-header { padding: 14px 16px; }
+      .member-count { padding: 8px 16px; }
+    }
+
+    /* Mobile Styles */
+    @media (max-width: 480px) {
+      * { margin: 0; padding: 0; }
+      main.content-area { padding: 8px; background: #f8f9fa; }
+      h1 { font-size: 16px; margin-bottom: 8px; font-weight: 700; }
+      h2 { font-size: 13px; margin-bottom: 8px; font-weight: 600; }
+      h3 { font-size: 12px; margin-bottom: 8px; }
+      
+      .back-btn { 
+        padding: 6px 10px; 
+        font-size: 11px; 
+        margin-bottom: 8px;
+        width: 100%;
+        justify-content: center;
+      }
+      
+      .header-row {
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      
+      .add-member-btn { 
+        width: 100%;
+        padding: 8px; 
+        font-size: 11px;
+        justify-content: center;
+      }
+      
+      .search-bar {
+        margin: 8px 0;
+        gap: 6px;
+      }
+      
+      #member-search { 
+        max-width: 100%;
+        font-size: 11px; 
+        padding: 6px 8px;
+        border: 1px solid #ddd;
+      }
+      
+      .section { 
+        margin-bottom: 8px;
+        border-radius: 6px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+      }
+      
+      .section-header { 
+        padding: 8px 10px;
+        border-bottom: 1px solid #f0f0f0;
+      }
+      
+      .member-count { 
+        color: #666;
+        font-size: 11px;
+        padding: 4px 10px;
+      }
+      
+      table { 
+        font-size: 10px;
+        table-layout: fixed;
+      }
+      
+      table th { 
+        padding: 6px 4px;
+        font-size: 9px;
+        font-weight: 600;
+      }
+      
+      table td { 
+        padding: 5px 4px;
+        border-bottom: 1px solid #f0f0f0;
+        word-break: break-word;
+        white-space: normal;
+      }
+      
+      table tbody tr:nth-child(even) { background: #f8f9fa; }
+      table tbody tr:hover { background: #f0f3ff; }
+      
+      footer {
+        padding: 12px 8px;
+        font-size: 11px;
+        margin-top: 12px;
+      }
+      
+      /* Hide less important columns on mobile */
+      table th:nth-child(4),
+      table td:nth-child(4) { 
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="home-body">
+  <header class="taskbar">
+      <div class="taskbar-left">
+          <img src="./asets/logo.png" alt="Logo" class="taskbar-logo" onerror="this.style.display='none'" />
+          <span class="brand-name">इच्छापुर्ती प्रतिष्ठान</span>
+      </div>
+      <div class="taskbar-right">
+          <button id="menu-btn" class="dots-btn" aria-label="Menu">⋮</button>
+          <nav id="menu" class="dropdown" aria-label="Navigation menu">
+              <a href="about.html">About</a>
+              <a href="#" onclick="showLogoutModal(event)">Logout</a>
+              <a href="help.html">Help</a>
+          </nav>
+      </div>
+  </header>
+  
+  <!-- Logout Confirmation Modal -->
+  <div id="logout-modal" class="logout-modal">
+    <div class="logout-modal-content">
+      <h2>Confirm Logout</h2>
+      <p>Are you sure you want to logout?</p>
+      <div class="logout-modal-buttons">
+        <button class="logout-yes-btn" onclick="confirmLogout()">Yes, Logout</button>
+        <button class="logout-no-btn" onclick="cancelLogout()">No, Cancel</button>
+      </div>
+    </div>
+  </div>
+  <main class="content-area">
+    <div class="header-row">
+      <h1>Members Directory</h1>
+      <a href="add_member.html" style="text-decoration:none;">
+        <button class="add-member-btn">+ Add Member</button>
+      </a>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <input type="text" id="member-search" placeholder="🔍 Search by name, email, or phone...">
+    </div>
+
+    <!-- All Members Section -->
+    <div class="section" id="all-members-section">
+      <div class="section-header">
+        <h2>All Members</h2>
+      </div>
+      <div class="member-count">Total Members: <strong id="member-count">0</strong></div>
+      <table id="members-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Joined</th>
+          </tr>
+        </thead>
+        <tbody id="members-table-body">
+          <!-- All members inserted here -->
+        </tbody>
+      </table>
+    </div>
+    
+    <button onclick="history.back()" class="back-btn">← Back</button>
+  </main>
+  
+  <script>
+    (function(){
+      // Fetch members from backend API
+      async function loadMembers() {
+        try {
+          const response = await fetch('http://localhost:5000/api/members');
+          const members = await response.json();
+          
+          // Also update localStorage for offline access
+          try { localStorage.setItem('members', JSON.stringify(members)); } catch(e) {}
+
+          // Update total member count
+          const countEl = document.getElementById('member-count');
+          if (countEl) countEl.textContent = members.length;
+
+          // Populate All Members table
+          const allBody = document.getElementById('members-table-body');
+          if (allBody){
+            allBody.innerHTML = '';
+            members.forEach((member) => {
+              const tr = document.createElement('tr');
+              tr.innerHTML = `
+                <td>${member.name || ''}</td>
+                <td>${member.email || ''}</td>
+                <td>${member.phone || 'N/A'}</td>
+                <td>${member.address || ''}</td>
+                <td>${member.created_at ? member.created_at.split('T')[0] : ''}</td>
+              `;
+              allBody.appendChild(tr);
+            });
+          }
+        } catch (err) {
+          console.error('Error loading members from API, using localStorage:', err);
+          // Fallback to localStorage
+          function safeParse(key){ try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch(e){ return []; } }
+          const members = safeParse('members');
+
+          // Update total member count
+          const countEl = document.getElementById('member-count');
+          if (countEl) countEl.textContent = members.length;
+
+          // Populate All Members table
+          const allBody = document.getElementById('members-table-body');
+          if (allBody){
+            allBody.innerHTML = '';
+            members.forEach((member) => {
+              const tr = document.createElement('tr');
+              tr.innerHTML = `
+                <td>${member.name || ''}</td>
+                <td>${member.email || ''}</td>
+                <td>${member.phone || 'N/A'}</td>
+                <td>${member.address || ''}</td>
+                <td>${member.joined || ''}</td>
+              `;
+              allBody.appendChild(tr);
+            });
+          }
+        }
+      }
+
+      // Load members on page load
+      loadMembers();
+
+      // Hook up search
+      const search = document.getElementById('member-search');
+      if (search){
+        search.addEventListener('input', function(){
+          const q = this.value.trim().toLowerCase();
+          const allBody = document.getElementById('members-table-body');
+          const rows = allBody ? Array.from(allBody.rows) : [];
+          rows.forEach(r => {
+            const text = r.textContent.toLowerCase();
+            r.style.display = text.includes(q) ? '' : 'none';
+          });
+        });
+      }
+    })();
+    
+    // Logout Modal Functions
+    function showLogoutModal(e) {
+      e.preventDefault();
+      document.getElementById('logout-modal').classList.add('show');
+      document.getElementById('menu').classList.remove('show');
+    }
+    
+    function confirmLogout() {
+      window.location.href = 'login.html';
+    }
+    
+    function cancelLogout() {
+      document.getElementById('logout-modal').classList.remove('show');
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

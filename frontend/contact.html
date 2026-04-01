@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - इच्छापुर्ती प्रतिष्ठान</title>
+  <link rel="icon" href="./asets/logo.png" type="image/png" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="home-style.css" />
+  <style>
+    .contact-container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-container h1 {
+      color: #0b1226;
+      margin-bottom: 30px;
+      text-align: center;
+      font-size: 32px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .contact-info-section h2 {
+      color: #073e9d;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #667eea;
+      padding-bottom: 10px;
+      font-size: 24px;
+    }
+
+    .contact-item {
+      margin: 20px 0;
+      padding: 15px;
+      background: #f5f7fa;
+      border-left: 4px solid #667eea;
+      border-radius: 6px;
+    }
+
+    .contact-item h3 {
+      color: #073e9d;
+      margin: 0 0 8px 0;
+      font-size: 16px;
+    }
+
+    .contact-item p {
+      margin: 5px 0;
+      color: #333;
+      font-size: 15px;
+    }
+
+    .contact-item a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .contact-item a:hover {
+      color: #764ba2;
+      text-decoration: underline;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #0b1226;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .submit-btn {
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      color: #fff;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+
+    .submit-btn:hover {
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .business-hours {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+
+    .business-hours h3 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    .business-hours p {
+      margin: 8px 0;
+      font-size: 14px;
+    }
+
+    .social-links {
+      margin: 20px 0;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 45px;
+      height: 45px;
+      background: #667eea;
+      color: #fff;
+      border-radius: 50%;
+      text-decoration: none;
+      font-size: 18px;
+      transition: all 0.3s ease;
+    }
+
+    .social-link:hover {
+      background: #764ba2;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .back-btn {
+      display: inline-block;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      color: #fff;
+      padding: 12px 30px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin: 30px 0;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .back-btn:hover {
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .map-container {
+      width: 100%;
+      height: 300px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      margin: 20px 0;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    @media (max-width: 768px) {
+      .contact-container {
+        margin: 20px 10px;
+        padding: 15px;
+      }
+
+      .contact-container h1 {
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .contact-info-section h2 {
+        font-size: 20px;
+      }
+
+      .map-container {
+        height: 250px;
+      }
+
+      .social-links {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .contact-container h1 {
+        font-size: 20px;
+      }
+
+      .contact-info-section h2 {
+        font-size: 18px;
+      }
+
+      .contact-item {
+        padding: 12px;
+      }
+
+      .contact-item h3 {
+        font-size: 15px;
+      }
+
+      .contact-item p {
+        font-size: 14px;
+      }
+
+      .submit-btn,
+      .back-btn {
+        padding: 10px 20px;
+        font-size: 14px;
+      }
+
+      .map-container {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body class="home-body">
+  <header class="taskbar">
+      <div class="taskbar-left">
+          <img src="./asets/logo.png" alt="Logo" class="taskbar-logo" onerror="this.style.display='none'" />
+          <span class="brand-name">इच्छापुर्ती प्रतिष्ठान</span>
+      </div>
+      <div class="taskbar-right">
+          <button id="menuToggle" class="menu-toggle-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="headerMenu">
+              <span class="hamburger-icon">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+              </span>
+          </button>
+          
+          <nav id="headerMenu" class="header-dropdown" aria-label="Navigation menu">
+              <ul class="menu-list">
+                  <li><a href="login.html" onclick="handleMenuClick(event)">Logout</a></li>
+                  <li><a href="help.html" onclick="handleMenuClick(event)">Help</a></li>
+              </ul>
+          </nav>
+          
+          <div id="menuOverlay" class="menu-overlay"></div>
+      </div>
+  </header>
+
+  <!-- Dashboard toggle button -->
+  <button id="dash-toggle" class="dash-toggle" aria-label="Open dashboard">☰</button>
+
+  <!-- Sliding dashboard sidebar -->
+  <aside id="dashboard" class="dashboard" inert>
+      <div class="dashboard-header">
+          <a href="home.html" style="text-decoration:none;color:#0b1226;font-weight:700;flex:1">Dashboard</a>
+          <button id="dash-close" class="dash-close" aria-label="Close dashboard">✕</button>
+      </div>
+      <nav class="dashboard-nav" aria-label="Dashboard navigation">
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="add_member.html">Add Member</a>
+          <a href="member_view.html">Member View</a>
+          <a href="donation.html">Donation Page</a>
+          <a href="social_work.html">Social Work</a>
+          <a href="admin.html">Admin Panel</a>
+      </nav>
+  </aside>
+
+  <main class="home-main">
+    <div class="contact-container">
+      <h1>📞 संपर्क करा</h1>
+      <p style="text-align: center; color: #666; font-size: 16px; margin-bottom: 30px;">
+        आमच्याशी संपर्क साधण्यासाठी खाली दिलेली माहिती वापरा किंवा फॉर्म भरून संदेश पाठवा.
+      </p>
+
+      <div class="contact-grid">
+        <!-- Contact Information -->
+        <div class="contact-info-section">
+          <h2>📍 संपर्क माहिती</h2>
+
+          <div class="contact-item">
+            <h3>📍पत्ता:-</h3>
+            <p>इच्छापुर्ती प्रतिष्ठान</p>
+            <p>देवळाली प्रवरा,ता.राहुरी,जि.अहिल्यानगर,महाराष्ट्र,413716</p>
+            
+          </div>
+
+          <div class="contact-item">
+            <h3>📞दूरध्वनी:-</h3>
+            <p><a href="https://api.whatsapp.com/send?phone=919209243202" target="_blank">📱 WhatsApp: +91 9209243202</a></p>
+           
+          </div>
+
+          <div class="contact-item">
+            <h3>✉️ईमेल:-</h3>
+            <p><a href="mailto:ichapurtipratisthan533@gmail.com">ichapurtipratisthan533@gmail.com</a></p>
+            
+          </div>
+
+          
+         
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-section">
+          <h2>📝 संदेश पाठवा</h2>
+          <form id="contactForm" onsubmit="handleContactSubmit(event)">
+            <div class="form-group">
+              <label for="name">नाव *</label>
+              <input type="text" id="name" name="name" required placeholder="आपले नाव प्रविष्ट करा">
+            </div>
+
+            <div class="form-group">
+              <label for="email">ईमेल *</label>
+              <input type="email" id="email" name="email" required placeholder="आपली ईमेल प्रविष्ट करा">
+            </div>
+
+            <div class="form-group">
+              <label for="phone">फोन नंबर</label>
+              <input type="tel" id="phone" name="phone" placeholder="आपला फोन नंबर प्रविष्ट करा">
+            </div>
+
+            <div class="form-group">
+              <label for="subject">विषय *</label>
+              <input type="text" id="subject" name="subject" required placeholder="विषय प्रविष्ट करा">
+            </div>
+
+            <div class="form-group">
+              <label for="message">संदेश *</label>
+              <textarea id="message" name="message" required placeholder="आपला संदेश प्रविष्ट करा"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">📤 संदेश पाठवा</button>
+          </form>
+          <p style="margin-top: 15px; font-size: 12px; color: #666; text-align: center;">
+            आम्ही २४ तासांच्या आत आपल्याशी संपर्क साधू.
+          </p>
+        </div>
+      </div>
+
+      <!-- Map Section -->
+      <h2 style="color: #073e9d; margin-top: 40px; margin-bottom: 20px; border-bottom: 2px solid #667eea; padding-bottom: 10px;">🗺️ आमची स्थिती</h2>
+      <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d470.2446585345237!2d74.60514848818084!3d19.457409099999992!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bdc92ba7146e175%3A0xbb2ae1aea92fae37!2sFJ44%2BX44%2C%20Rahuri%20Factory%2C%20Maharashtra%20413706!5e0!3m2!1sen!2sin!4v1768892709233!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+      <a href="home.html" class="back-btn">← होमपृष्ठावर परत जा</a>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // Menu toggle functionality
+    (function() {
+        'use strict';
+        
+        const menuToggle = document.getElementById('menuToggle');
+        const headerMenu = document.getElementById('headerMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        
+        if (!menuToggle || !headerMenu) {
+            console.warn('Menu elements not found');
+            return;
+        }
+        
+        function toggleMenu(open) {
+            if (open === undefined) {
+                open = !headerMenu.classList.contains('active');
+            }
+            
+            if (open) {
+                headerMenu.classList.add('active');
+                menuOverlay.classList.add('active');
+                menuToggle.setAttribute('aria-expanded', 'true');
+                document.body.style.overflow = 'hidden';
+            } else {
+                headerMenu.classList.remove('active');
+                menuOverlay.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            }
+        }
+        
+        menuToggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            toggleMenu();
+        });
+        
+        headerMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.getAttribute('href') !== '#') {
+                    toggleMenu(false);
+                } else {
+                    e.preventDefault();
+                    toggleMenu(false);
+                }
+            });
+        });
+        
+        menuOverlay.addEventListener('click', function() {
+            toggleMenu(false);
+        });
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && headerMenu.classList.contains('active')) {
+                toggleMenu(false);
+            }
+        });
+        
+        document.addEventListener('click', function(e) {
+            if (headerMenu.classList.contains('active') && 
+                !headerMenu.contains(e.target) && 
+                !menuToggle.contains(e.target)) {
+                toggleMenu(false);
+            }
+        });
+    })();
+    
+    function handleMenuClick(event) {
+        event.preventDefault();
+        const menu = document.getElementById('headerMenu');
+        if (menu) {
+            menu.classList.remove('active');
+            document.getElementById('menuOverlay')?.classList.remove('active');
+        }
+    }
+    
+    // Dashboard toggle
+    document.getElementById('dash-toggle').addEventListener('click', function() {
+        document.getElementById('dashboard').removeAttribute('inert');
+        document.getElementById('dashboard').classList.add('open');
+    });
+
+    document.getElementById('dash-close').addEventListener('click', function() {
+        document.getElementById('dashboard').setAttribute('inert', '');
+        document.getElementById('dashboard').classList.remove('open');
+    });
+
+    document.querySelectorAll('.dashboard-nav a').forEach(link => {
+        link.addEventListener('click', function() {
+            document.getElementById('dashboard').setAttribute('inert', '');
+            document.getElementById('dashboard').classList.remove('open');
+        });
+    });
+
+    // Contact Form Handler
+    function handleContactSubmit(event) {
+        event.preventDefault();
+        
+        const form = document.getElementById('contactForm');
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+        const subject = document.getElementById('subject').value;
+        const message = document.getElementById('message').value;
+        
+        // Send email via backend
+        const contactData = {
+            name,
+            email,
+            phone,
+            subject,
+            message
+        };
+        
+        // Send to backend API
+        fetch('http://localhost:5000/api/contact', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(contactData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('धन्यवाद! आपला संदेश सफलतेने पाठवला गेला. आम्ही लवकरच आपल्याशी संपर्क साधू.');
+                form.reset();
+            } else {
+                alert('त्रुटी: ' + (data.message || 'संदेश पाठवण्यात अयशस्वी'));
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('त्रुटी: संदेश पाठवण्यात समस्या आली. कृपया पुन्हा प्रयत्न करा.');
+        });
+    }
+  </script>
+</body>
+</html>

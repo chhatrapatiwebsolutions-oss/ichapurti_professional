@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Member - इच्छापुर्ती प्रतिष्ठान</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="home-style.css" />
+  <style>
+    @keyframes lightning-flash {
+      0%, 100% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); }
+      10% { box-shadow: 0 8px 30px rgba(102, 126, 234, 0.6), inset 0 0 20px rgba(102, 126, 234, 0.2); }
+      15% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); }
+      20% { box-shadow: 0 8px 35px rgba(102, 126, 234, 0.8), inset 0 0 25px rgba(102, 126, 234, 0.3); }
+      25% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); }
+    }
+    
+    #add-member-form {
+      animation: lightning-flash 4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="home-body">
+   <header class="taskbar">
+      <div class="taskbar-left">
+          <img src="./asets/logo.png" alt="Logo" class="taskbar-logo" onerror="this.style.display='none'" />
+          <span class="brand-name">इच्छापुर्ती प्रतिष्ठान</span>
+      </div>
+      <div class="taskbar-right">
+          <button id="menu-btn" class="dots-btn" aria-label="Menu">⋮</button>
+          <nav id="menu" class="dropdown" aria-label="Navigation menu">
+              <a href="about.html">About</a>
+              <a href="#" onclick="showLogoutModal(event)">Logout</a>
+              <a href="help.html">Help</a>
+          </nav>
+      </div>
+  </header>
+  <!-- Logout Confirmation Modal -->
+  <div id="logout-modal" class="logout-modal">
+    <div class="logout-modal-content">
+      <h2>Confirm Logout</h2>
+      <p>Are you sure you want to logout?</p>
+      <div class="logout-modal-buttons">
+        <button class="logout-yes-btn" onclick="confirmLogout()">Yes, Logout</button>
+        <button class="logout-no-btn" onclick="cancelLogout()">No, Cancel</button>
+      </div>
+    </div>
+  </div>
+  <main class="content-area" style="padding: 100px 20px 20px;">
+    <button 
+      onclick="history.back()" 
+      style="background: #667eea; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; margin-bottom: 20px; transition: all 0.3s ease;"
+      onmouseover="this.style.background='#764ba2'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(102, 126, 234, 0.3)';"
+      onmouseout="this.style.background='#667eea'; this.style.transform='translateY(0)'; this.style.boxShadow='none';"
+    >
+      ← Back
+    </button>
+    <h1>Add Member</h1>
+    <p style="color: #666; margin-bottom: 20px;">Fill in the details below to add a new member</p>
+
+    <!-- Add Member Form -->
+    <form id="add-member-form" style="max-width: 600px; background: rgba(255, 255, 255, 0.95); padding: 30px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); border: 3px solid transparent; background-image: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3, #ff0000); background-origin: border-box; background-clip: padding-box, border-box;">
+      
+      <!-- Name Field -->
+      <div style="margin-bottom: 18px;">
+        <label for="member-name" style="display: block; margin-bottom: 6px; font-weight: 600; color: #0b1226;">Full Name * <span style="font-size: 12px; color: #999;">(or press Tab to move)</span></label>
+        <input 
+          type="text" 
+          id="member-name" 
+          name="name" 
+          placeholder="Enter full name" 
+          required
+          tabindex="1"
+          style="width: 100%; padding: 12px; border: 2px solid #000000; border-radius: 8px; font-size: 14px; box-sizing: border-box; transition: border-color 0.3s ease;"
+          onfocus="this.style.borderColor='#667eea'; this.style.boxShadow='0 0 8px rgba(102, 126, 234, 0.2)';"
+          onblur="this.style.borderColor='#ddd'; this.style.boxShadow='none';"
+        />
+      </div>
+
+      <!-- Email Field -->
+      <div style="margin-bottom: 18px;">
+        <label for="member-email" style="display: block; margin-bottom: 6px; font-weight: 600; color: #0b1226;">Email * <span style="font-size: 12px; color: #999;">(press Tab to move)</span></label>
+        <input 
+          type="email" 
+          id="member-email" 
+          name="email" 
+          placeholder="Enter email address" 
+          required
+          tabindex="2"
+          style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 14px; box-sizing: border-box; transition: border-color 0.3s ease;"
+          onfocus="this.style.borderColor='#667eea'; this.style.boxShadow='0 0 8px rgba(102, 126, 234, 0.2)';"
+          onblur="this.style.borderColor='#ddd'; this.style.boxShadow='none';"
+        />
+      </div>
+
+      <!-- Address Field -->
+      <div style="margin-bottom: 18px;">
+        <label for="member-address" style="display: block; margin-bottom: 6px; font-weight: 600; color: #0b1226;">Address * <span style="font-size: 12px; color: #999;">(press Tab to move)</span></label>
+        <textarea 
+          id="member-address" 
+          name="address" 
+          placeholder="Enter full address" 
+          required
+          tabindex="3"
+          style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 14px; box-sizing: border-box; min-height: 80px; resize: vertical; transition: border-color 0.3s ease;"
+          onfocus="this.style.borderColor='#667eea'; this.style.boxShadow='0 0 8px rgba(102, 126, 234, 0.2)';"
+          onblur="this.style.borderColor='#ddd'; this.style.boxShadow='none';"
+        ></textarea>
+      </div>
+
+      <!-- Phone Field (Optional) -->
+      <div style="margin-bottom: 24px;">
+        <label for="member-phone" style="display: block; margin-bottom: 6px; font-weight: 600; color: #0b1226;">Phone (Optional) <span style="font-size: 12px; color: #999;">(press Tab to move)</span></label>
+        <input 
+          type="tel" 
+          id="member-phone" 
+          name="phone" 
+          placeholder="Enter phone number" 
+          tabindex="4"
+          style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 14px; box-sizing: border-box; transition: border-color 0.3s ease;"
+          onfocus="this.style.borderColor='#667eea'; this.style.boxShadow='0 0 8px rgba(102, 126, 234, 0.2)';"
+          onblur="this.style.borderColor='#ddd'; this.style.boxShadow='none';"
+        />
+      </div>
+
+      <!-- Add Button -->
+      <button 
+        type="submit" 
+        style="width: 100%; padding: 14px; background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.3s ease;"
+        onmouseover="this.style.boxShadow='0 8px 20px rgba(102, 126, 234, 0.3)'; this.style.transform='translateY(-2px)';"
+        onmouseout="this.style.boxShadow='none'; this.style.transform='translateY(0)';"
+      >
+        + Add Member
+      </button>
+    </form>
+
+    <!-- Success Message -->
+    <div id="success-message" style="display: none; margin-top: 20px; padding: 14px; background: #d4edda; color: #155724; border-radius: 8px; border: 1px solid #c3e6cb;">
+      ✓ Member added successfully!
+    </div>
+
+    <!-- Added Members List -->
+    
+  </main>
+
+  <script>
+    // Load persisted members from localStorage
+    let membersData = [];
+    try {
+      const stored = localStorage.getItem('members');
+      if (stored) membersData = JSON.parse(stored);
+    } catch (err) {
+      membersData = [];
+    }
+
+    // Initialize table on load
+    document.addEventListener('DOMContentLoaded', () => {
+      updateMembersTable();
+    });
+
+    document.getElementById('add-member-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('member-name').value.trim();
+      const email = document.getElementById('member-email').value.trim();
+      const address = document.getElementById('member-address').value.trim();
+      const phone = document.getElementById('member-phone').value.trim();
+
+      // Quick backend availability check
+      try {
+        const h = await fetch('http://localhost:5000/health', { method: 'GET', cache: 'no-store' });
+        if (!h.ok) {
+          alert('Backend server is not responding (status: ' + h.status + '). Start the backend and try again.');
+          return;
+        }
+      } catch (err) {
+        console.error('Backend health check failed:', err);
+        alert('Cannot reach the backend server. Please ensure the backend is running on port 5000 and try again.');
+        return;
+      }
+
+      // Create new member object
+      const newMember = { name, email, phone, address };
+
+      try {
+        const res = await fetch('http://localhost:5000/api/members', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(newMember)
+        });
+
+        if (!res.ok) throw new Error('Server returned ' + res.status);
+        const data = await res.json();
+        console.log('Member added to backend:', data);
+
+        // Add to local data
+        newMember.id = data.id;
+        newMember.joined = new Date().toISOString().slice(0,10);
+        membersData.push(newMember);
+
+        // Persist to localStorage as well
+        try { localStorage.setItem('members', JSON.stringify(membersData)); } catch (err) { console.error(err); }
+
+        // Update table
+        updateMembersTable();
+
+        // Show success message
+        const successMsg = document.getElementById('success-message');
+        successMsg.style.display = 'block';
+
+        // Reset form
+        this.reset();
+
+        // Hide message after 3 seconds
+        setTimeout(() => {
+          successMsg.style.display = 'none';
+        }, 3000);
+      } catch (err) {
+        console.error('Error adding member:', err);
+        alert('Error adding member. ' + (err.message || 'Please try again.'));
+      }
+    });
+
+    function updateMembersTable() {
+      const tbody = document.getElementById('members-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      membersData.forEach((member, index) => {
+        const row = tbody.insertRow();
+        row.style.borderBottom = '1px solid #eee';
+        row.style.background = index % 2 === 0 ? '#fff' : '#f9f9f9';
+
+        row.innerHTML = `
+          <td style="padding: 14px;">${member.name}</td>
+          <td style="padding: 14px;">${member.email}</td>
+          <td style="padding: 14px;">${member.phone || 'N/A'}</td>
+          <td style="padding: 14px;">${member.address}</td>
+        `;
+      });
+
+      const totalEl = document.getElementById('total-members');
+      if (totalEl) totalEl.textContent = membersData.length;
+    }
+    
+    // Logout Modal Functions
+    function showLogoutModal(e) {
+      e.preventDefault();
+      document.getElementById('logout-modal').classList.add('show');
+      document.getElementById('menu').classList.remove('show');
+    }
+    
+    function confirmLogout() {
+      window.location.href = 'login.html';
+    }
+    
+    function cancelLogout() {
+      document.getElementById('logout-modal').classList.remove('show');
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

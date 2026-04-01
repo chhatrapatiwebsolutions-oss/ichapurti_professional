@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home - इच्छापुर्ती प्रतिष्ठान</title>
+    <link rel="icon" href="./asets/logo.png" type="image/png" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="home-style.css" />
+</head>
+<body class="home-body">
+    <header class="taskbar">
+        <div class="taskbar-left">
+            <img src="./asets/logo.png" alt="Logo" class="taskbar-logo" onerror="this.style.display='none'" />
+            <span class="brand-name">इच्छापुर्ती प्रतिष्ठान</span>
+        </div>
+        <div class="taskbar-right">
+            <!-- Menu Toggle Button -->
+            <button id="menuToggle" class="menu-toggle-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="headerMenu">
+                <span class="hamburger-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+            </button>
+            
+            <!-- Dropdown Menu -->
+            <nav id="headerMenu" class="header-dropdown" aria-label="Navigation menu">
+                <ul class="menu-list">
+                    <li><a href="#" onclick="handleLogout(event)">Logout</a></li>
+                    <li><a href="help.html" onclick="handleMenuClick(event)">Help</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Menu Overlay (Mobile) -->
+            <div id="menuOverlay" class="menu-overlay"></div>
+        </div>
+    </header>
+    
+    <!-- Logout Confirmation Modal -->
+    <div id="logout-modal" class="logout-modal">
+      <div class="logout-modal-content">
+        <h2>Confirm Logout</h2>
+        <p>Are you sure you want to logout?</p>
+        <div class="logout-modal-buttons">
+          <button class="logout-yes-btn" onclick="confirmLogout()">Yes, Logout</button>
+          <button class="logout-no-btn" onclick="cancelLogout()">No, Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard toggle button (left side) -->
+    <button id="dash-toggle" class="dash-toggle" aria-label="Open dashboard">☰</button>
+
+    <!-- Hero Section - Responsive Layout -->
+    <section class="hero-container">
+      <!-- Left Side Logo (Desktop only, moves to top on mobile) -->
+      <div class="hero-logo">
+        <img src="./asets/logo.png" alt="Ichapurti Logo" onerror="this.style.display='none'" />
+      </div>
+
+      <!-- Auto Slider -->
+      <div class="hero-slider">
+        <div class="slider-container">
+          <div class="slider">
+            <div class="slide active" style="background-image: url('./asets/i1.JPG'); background-size: cover; background-position: center;"></div>
+            <div class="slide" style="background-image: url('./asets/i2.JPG'); background-size: cover; background-position: center;"></div>
+            <div class="slide" style="background-image: url('./asets/i3.JPG'); background-size: cover; background-position: center;"></div>
+            <div class="slide" style="background-image: url('./asets/i4.JPG'); background-size: cover; background-position: center;"></div>
+            <div class="slide" style="background-image: url('./asets/i5.JPG'); background-size: cover; background-position: center;"></div>
+            <div class="slide" style="background-image: url('./asets/i6.JPG'); background-size: cover; background-position: center;"></div>
+            <div class="slide" style="background-image: url('./asets/i7.JPG'); background-size: cover; background-position: center;"></div>
+            <div class="slide" style="background-image: url('./asets/i8.JPG'); background-size: cover; background-position: center;"></div>
+            <div class="slide" style="background-image: url('./asets/i9.JPG'); background-size: cover; background-position: center;"></div>
+            <div class="slide" style="background-image: url('./asets/i10.jpeg'); background-size: cover; background-position: center;"></div>
+          </div>
+          <button class="slider-btn prev" id="slider-prev" aria-label="Previous slide">‹</button>
+          <button class="slider-btn next" id="slider-next" aria-label="Next slide">›</button>
+          <div class="slider-dots" id="slider-dots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sliding dashboard sidebar -->
+    <aside id="dashboard" class="dashboard" inert>
+        <div class="dashboard-header">
+            <a href="home.html" style="text-decoration:none;color:#0b1226;font-weight:700;flex:1">Dashboard</a>
+            <button id="dash-close" class="dash-close" aria-label="Close dashboard">✕</button>
+        </div>
+        <nav class="dashboard-nav" aria-label="Dashboard navigation">
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="add_member.html">Add Member</a>
+            <a href="member_view.html">Member View</a>
+            <a href="donation.html">Donation Page</a>
+            <a href="social_work.html">Social Work</a>
+            <a href="admin.html">Admin Panel</a>
+        </nav>
+    </aside>
+
+    <script src="script.js"></script>
+    <script>
+        // ============================================
+        // TASKBAR MENU - PRODUCTION READY
+        // ============================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            'use strict';
+            
+            // DOM Elements
+            const menuToggle = document.getElementById('menuToggle');
+            const headerMenu = document.getElementById('headerMenu');
+            const menuOverlay = document.getElementById('menuOverlay');
+            
+            // Check if elements exist
+            if (!menuToggle || !headerMenu) {
+                console.warn('Menu elements not found');
+                return;
+            }
+            
+            // Toggle menu open/close
+            function toggleMenu(open) {
+                if (open === undefined) {
+                    open = !headerMenu.classList.contains('active');
+                }
+                
+                if (open) {
+                    headerMenu.classList.add('active');
+                    menuOverlay.classList.add('active');
+                    menuToggle.setAttribute('aria-expanded', 'true');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    headerMenu.classList.remove('active');
+                    menuOverlay.classList.remove('active');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = '';
+                }
+            }
+            
+            // Menu toggle button click
+            menuToggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                toggleMenu();
+            });
+            
+            // Close menu when clicking on links
+            headerMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // Allow default behavior for real links (help.html)
+                    if (this.getAttribute('href') !== '#') {
+                        setTimeout(() => toggleMenu(false), 100);
+                    } else {
+                        e.preventDefault();
+                        toggleMenu(false);
+                    }
+                });
+            });
+            
+            // Close menu when clicking overlay
+            menuOverlay.addEventListener('click', function() {
+                toggleMenu(false);
+            });
+            
+            // Close menu when pressing ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && headerMenu.classList.contains('active')) {
+                    toggleMenu(false);
+                }
+            });
+            
+            // Close menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (headerMenu.classList.contains('active') && 
+                    !headerMenu.contains(e.target) && 
+                    !menuToggle.contains(e.target)) {
+                    toggleMenu(false);
+                }
+            });
+        });
+        
+        // Menu action handlers
+        function handleMenuClick(event) {
+            event.preventDefault();
+            const menu = document.getElementById('headerMenu');
+            if (menu) {
+                menu.classList.remove('active');
+                document.getElementById('menuOverlay')?.classList.remove('active');
+            }
+        }
+        
+        function handleLogout(event) {
+            event.preventDefault();
+            const menu = document.getElementById('headerMenu');
+            if (menu) {
+                menu.classList.remove('active');
+                document.getElementById('menuOverlay')?.classList.remove('active');
+            }
+            showLogoutModal(event);
+        }
+        
+        // ============================================
+        // SLIDER FUNCTIONALITY
+        // ============================================
+        
+        let slideIndex = 1;
+        let slideInterval;
+
+        function initSliderDots() {
+            const dotsContainer = document.getElementById('slider-dots');
+            const slides = document.querySelectorAll('.slide');
+            if (!dotsContainer) return;
+            
+            dotsContainer.innerHTML = '';
+            slides.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.className = 'slider-dot' + (index === 0 ? ' active' : '');
+                dot.onclick = () => currentSlide(index + 1);
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.slider-dot');
+            if (n > slides.length) { slideIndex = 1; }
+            if (n < 1) { slideIndex = slides.length; }
+            if (slides.length === 0) return;
+            slides.forEach(slide => {
+                slide.classList.remove('fade');
+                slide.classList.remove('active');
+            });
+            dots.forEach(dot => dot.classList.remove('active'));
+            if (slides[slideIndex - 1]) {
+                slides[slideIndex - 1].classList.add('fade');
+                slides[slideIndex - 1].classList.add('active');
+            }
+            if (dots[slideIndex - 1]) {
+                dots[slideIndex - 1].classList.add('active');
+            }
+        }
+
+        function changeSlide(n) {
+            clearInterval(slideInterval);
+            slideIndex += n;
+            showSlide(slideIndex);
+            autoSlide();
+        }
+
+        function currentSlide(n) {
+            clearInterval(slideInterval);
+            slideIndex = n;
+            showSlide(slideIndex);
+            autoSlide();
+        }
+
+        function autoSlide() {
+            slideInterval = setInterval(() => {
+                slideIndex++;
+                showSlide(slideIndex);
+            }, 4000);
+        }
+
+        // Initialize slider - wait for DOM to be ready
+        document.addEventListener('DOMContentLoaded', function() {
+            initSliderDots();
+            showSlide(slideIndex);
+            autoSlide();
+            
+            // Add event listeners for prev/next buttons
+            const prevBtn = document.getElementById('slider-prev');
+            const nextBtn = document.getElementById('slider-next');
+            if (prevBtn) prevBtn.addEventListener('click', () => changeSlide(-1));
+            if (nextBtn) nextBtn.addEventListener('click', () => changeSlide(1));
+        });
+
+        // Dashboard toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const dashToggle = document.getElementById('dash-toggle');
+            const dashClose = document.getElementById('dash-close');
+            const dashboard = document.getElementById('dashboard');
+            
+            if (dashToggle) {
+                dashToggle.addEventListener('click', function() {
+                    if (dashboard) {
+                        dashboard.removeAttribute('inert');
+                        dashboard.classList.add('open');
+                    }
+                });
+            }
+
+            if (dashClose) {
+                dashClose.addEventListener('click', function() {
+                    if (dashboard) {
+                        dashboard.setAttribute('inert', '');
+                        dashboard.classList.remove('open');
+                    }
+                });
+            }
+
+            // Close dashboard when clicking on a link
+            document.querySelectorAll('.dashboard-nav a').forEach(link => {
+                link.addEventListener('click', function() {
+                    if (dashboard) {
+                        dashboard.setAttribute('inert', '');
+                        dashboard.classList.remove('open');
+                    }
+                });
+            });
+        });
+
+        // Logout Modal Functions
+        function closeMenu(event) {
+            if (event) event.preventDefault();
+            const menu = document.getElementById('menu');
+            if (menu) {
+                menu.classList.remove('show');
+            }
+        }
+
+        function showLogoutModal(e) {
+            if (e) e.preventDefault();
+            const modal = document.getElementById('logout-modal');
+            if (modal) {
+                modal.classList.add('show');
+            }
+            const m = document.getElementById('menu');
+            if (m) {
+                m.classList.remove('show');
+            }
+        }
+        
+        function confirmLogout() {
+            sessionStorage.clear();
+            localStorage.clear();
+            window.location.href = 'login.html';
+        }
+        
+        function cancelLogout() {
+            const modal = document.getElementById('logout-modal');
+            if (modal) {
+                modal.classList.remove('show');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+flask
+flask-limiter
+python-dotenv
+razorpay
+mysql-connector-python
+requests
+gunicorn
