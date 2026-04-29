@@ -9,7 +9,11 @@ class Config:
     # Security settings
     DEBUG = False
     TESTING = False
-    
+
+    # JWT settings
+    JWT_SECRET_KEY = os.getenv("SECRET_KEY")
+    JWT_ACCESS_TOKEN_EXPIRE = timedelta(minutes=30)
+
     RAZORPAY_KEY_ID = os.getenv("RAZORPAY_KEY_ID")
     RAZORPAY_KEY_SECRET = os.getenv("RAZORPAY_KEY_SECRET")
 
@@ -20,14 +24,7 @@ class Config:
 
     ADMIN_USERNAME = os.getenv("ADMIN_USERNAME")
     ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD")
-    
-    # Session configuration - Development defaults
-    SESSION_TYPE = 'filesystem'
-    SESSION_COOKIE_HTTPONLY = False
-    SESSION_COOKIE_SECURE = False
-    SESSION_COOKIE_SAMESITE = 'Lax'
-    PERMANENT_SESSION_LIFETIME = timedelta(hours=24)
-    
+
     # CORS - Allow requests from same origin and localhost
     ALLOWED_ORIGINS = ['http://localhost:5000', 'http://localhost:80', 'http://127.0.0.1:5000']
 
@@ -36,13 +33,11 @@ class ProductionConfig(Config):
     """Production configuration with hardened security settings"""
     DEBUG = False
     TESTING = False
-    
-    # Hardened session security for production
-    SESSION_COOKIE_HTTPONLY = True
-    SESSION_COOKIE_SECURE = True
-    SESSION_COOKIE_SAMESITE = 'Strict'
+
+    # JWT settings for production - shorter token expiry
+    JWT_ACCESS_TOKEN_EXPIRE = timedelta(minutes=15)
     PERMANENT_SESSION_LIFETIME = timedelta(minutes=30)
-    
+
     # CORS - Restrict to configured domain only in production
     # Should be set via environment variable in production
     ALLOWED_ORIGINS = [os.getenv('ALLOWED_ORIGIN', 'https://yourdomain.com')]

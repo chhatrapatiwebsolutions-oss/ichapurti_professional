@@ -5,3 +5,4 @@ razorpay
 mysql-connector-python
 requests
 gunicorn
+PyJWT

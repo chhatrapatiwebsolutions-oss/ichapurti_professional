@@ -10,7 +10,7 @@ services:
     # WARNING: Do NOT expose MySQL port publicly!
     # MySQL is only accessible from within the Docker network
     ports:
-      - "127.0.0.1:3306:3306"  # Local development only, not exposed to network
+      - "127.0.0.1:3307:3306"  # Local development only, not exposed to network
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
       MYSQL_DATABASE: ${DB_NAME}

@@ -1,0 +1,41 @@
+# Ignore test files and directories
+tests/
+test_*.py
+
+# Ignore version control
+.git
+.gitignore
+
+# Ignore Python cache
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Ignore environment files
+.env
+.env.example
+
+# Ignore IDE and editor files
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore documentation
+README.md
+DEPLOYMENT_GUIDE.md
+
+# Ignore frontend build artifacts (if applicable)
+node_modules
+dist
+build
+
+# Ignore logs
+*.log
